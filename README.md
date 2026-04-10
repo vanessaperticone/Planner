@@ -1,1 +1,52 @@
-# Planner
+# Titolo
+Planner Multi-Agent System
+## Descrizione  
+Sistema multi-agent per la ricerca di informazioni ed elaborazione di un piano o schema.
+## Architettura
+Il sistema è costituito da un agente e due subagenti:
+-Il Planner riceve in input una richiesta, che scompone in task e che invia al research;
+-Il Research esegue una ricerca sui task ricevuti ed invia i risultati al Planner;
+-Il Planner invia le informazioni ricevute dal Research al Writer;
+-Il Writer ordina le informazioni e le elabora in una risposta finale creando un elenco.
+##  Componenti
+-Planner: invoca gli agenti e restituisce una stringa di risposta;
+-LangGraph: gestisce il LLM;
+-Azure OpenAI: Fornisce il LLM ed è configurato tramite le variabili d'ambiente;
+-FastAPI: Espone un endpoint HTTP
+## Utilizzo
+-Creare ed attivare l'ambiente venv:
+```bash
+python -m venv venv
+source venv/bin/activate    # macOS / Linux
+venv\Scripts\activate       # Windows
+```
+-Installare i requirements
+```bash
+pip install -r requirements.txt
+```
+-Creare un file .env con le variabili d'ambiente;
+
+-Avviare FastAPI
+```bash
+uvicorn main:app --reload
+```
+-Accedere da browser su http://127.0.0.1:8000/docs
+
+## Esempi di Input ed Output
+1. INPUT = 
+{"user_input": "Pianifica un viaggio di due giorni a Roma"}
+1. OUTPUT = 	
+{
+  "result": "Ecco un itinerario dettagliato per un viaggio di due giorni a Roma, pensato per sfruttare al massimo il tempo, conoscere le attrazioni principali, gustare la cucina locale e muoversi facilmente.\n\n---\n\n### Giorno 1: Antica Roma e Centro Storico\n\n**Mattina:**\n\n- **Colosseo**\n  - Orario consigliato: apertura (8:30) per evitare le folle.\n  - Biglietto: acquistare online in anticipo.\n  - Suggerimento: fare il tour con guida per approfondimenti storici.\n- **Foro Romano e Palatino**\n  - Incluso nel biglietto Colosseo.\n  - Passeggia tra le rovine e goditi la vista panoramica da Palatino.\n\n**Pausa pranzo:**\n\n- **Zona Monti** (vicino al Colosseo)\n  - Ristorante consigliato: \"La Taverna dei Fori Imperiali\" per piatti tipici romani (carbonara, cacio e pepe).\n- Suggerimento: prenotare il posto o andare presto.\n\n**Pomeriggio:**\n\n- **Piazza Venezia e Monumento a Vittorio Emanuele II**\n  - Ammira la maestosità del monumento, sali sul terrazzo per vista su Roma (biglietto a parte).\n- **Pantheon**\n  - Aperto fino al tardo pomeriggio.\n  - Ingresso molto economico, suggerito fare visita.\n- **Piazza Navona**\n  - Ammira la Fontana dei Quattro Fiumi e la vivace atmosfera con artisti di strada.\n  \n**Cena:**\n\n- **Rione Trastevere**\n  - Ristorante consigliato: \"Osteria der Belli\" per cucina romana tradizionale.\n  - Atmosfera tipica e vivace.\n\n**Consiglio trasporti:**  \nUsa la metropolitana linea B (fermata Colosseo) per il mattino. Il centro storico si visita meglio a piedi. Per spostarti a Trastevere, usa autobus 8 o tram 8 da Piazza Venezia.\n\n---\n\n### Giorno 2: Città del Vaticano e Quartiere di Campo de' Fiori\n\n**Mattina:**\n\n- **Musei Vaticani e Cappella Sistina**\n  - Orario consigliato: apertura (9:00).\n  - Prenotazione obbligatoria e vivamente consigliata per evitare code.\n- **Basilica di San Pietro**\n  - Ingresso gratuito.\n  - Salita sulla cupola per vista panoramica (biglietto a parte).\n  \n**Pausa pranzo:**\n\n- **Zona Borgo Pio** (vicino Vaticano)\n  - Pizzeria consigliata: \"Dar Poeta\" per autentica pizza romana.\n\n**Pomeriggio:**\n\n- **Castel Sant’Angelo**\n  - Cammina dal Vaticano lungo il Tevere fino al castello.\n  - Ammira la città dal bastione panoramico.\n- **Campo de' Fiori**\n  - Mercato vivace durante il giorno.\n- **Piazza Farnese**\n  - Vicina a Campo de' Fiori, ideale per una pausa caffè.\n- **Ponte Sant’Angelo**\n  - Passeggiata serale romantica lungo il Tevere.\n\n**Cena:**\n\n- **Zona Campo de' Fiori / Piazza Navona**\n  - Ristorante consigliato: \"Ristorante Santa Lucia\" per cucina romana e romantica.\n\n**Consiglio trasporti:**  \nLa zona Vaticano è servita dalla metro linea A (fermata Ottaviano). Per muoversi in centro, camminare è consigliato. Dai Musei Vaticani a Castel Sant’Angelo puoi andare a piedi seguendo il Tevere.\n\n---\n\n### Consigli generali:\n\n- **Trasporti:** Roma ha un efficiente sistema di metro, autobus e tram; compra un biglietto giornaliero (Roma Pass) per risparmiare.\n- **Abbigliamento:** Scarpe comode poiché si camminerà molto su pavimentazioni irregolari.\n- **Sicurezza:** Prestare attenzione a borse e oggetti personali soprattutto nelle zone turistiche.\n- **Prenotazioni:** Prenota biglietti e ristoranti con anticipo per evitare attese.\n- **Orari:** Le attrazioni turistiche chiudono mediamente tra le 17:00 e le 19:00.\n\n---\n\nBuon viaggio e buona scoperta di Roma!"
+}
+
+2. INPUT = {"user_input": "Pianifica lo studio della certificazione Microsoft DP-900 in due settimane"}
+2. OUTPUT = {
+  "result": "Ti ho preparato un piano di studio dettagliato di 14 giorni per la certificazione Microsoft DP-900 (Azure Data Fundamentals). Il piano include risorse principali, argomenti chiave e una distribuzione giornaliera bilanciata.\n\n---\n\n## Settimana 1: Fondamenti e Concetti Core di Data in Azure\n\n### Giorno 1: Introduzione a Data Fundamentals e al ruolo di Azure nei dati\n- Argomenti: panoramica certificazione, tipi di dati (strutturati, non strutturati, semi-strutturati)\n- Risorse: Microsoft Learn (Describe core data concepts), video introduttivo Microsoft Azure YouTube\n- Attività: lettura, video, prendere appunti\n\n### Giorno 2: Relational Data and Azure SQL\n- Argomenti: database relazionali, tabelle, chiavi, Azure SQL Database\n- Risorse: Microsoft Learn, documentazione Azure SQL Database\n- Attività: esercizi con tabelle e query di base (Azure free account)\n\n### Giorno 3: Non-relational Data (NoSQL) e Opzioni in Azure\n- Argomenti: NoSQL (key-value, document, graph), Cosmos DB\n- Risorse: Microsoft Learn moduli NoSQL e Cosmos DB, articoli\n- Attività: configurare Cosmos DB gratuito, sperimentare query\n\n### Giorno 4: Big Data e Analytics in Azure\n- Argomenti: big data, Azure Synapse Analytics, Azure Data Lake Storage\n- Risorse: Microsoft Learn, video, tutorial Azure Synapse Studio\n- Attività: esplorare Azure Synapse e Data Lake\n\n### Giorno 5: Data Engineering Basics\n- Argomenti: ETL/ELT, Azure Data Factory\n- Risorse: Microsoft Learn, tutorial pipeline Data Factory\n- Attività: creare pipeline dati semplici\n\n### Giorno 6: Security, Compliance e Privacy nei dati Azure\n- Argomenti: crittografia, Azure AD, conformità\n- Risorse: Microsoft Learn sicurezza dati Azure, best practices\n- Attività: approfondire sicurezza Azure SQL e Cosmos DB\n\n### Giorno 7: Revisione Settimana 1 e Quiz Pratici\n- Attività: ripasso, quiz online DP-900 (es. Whizlabs, MeasureUp), identificare aree da migliorare\n\n---\n\n## Settimana 2: Approfondimenti Pratici e Simulazione Esame\n\n### Giorno 8: Deep Dive Azure SQL e Querying Base\n- Argomenti: funzioni Azure SQL, query T-SQL base\n- Risorse: Microsoft Learn esercitazioni SQL, Azure Data Studio\n- Attività: esercizi pratici query\n\n### Giorno 9: Deep Dive Cosmos DB e Modelli NoSQL\n- Argomenti: modelli document e key-value, query SQL API Cosmos DB\n- Risorse: tutorial Cosmos DB, Microsoft Learn\n- Attività: creare database, inserire dati, query\n\n### Giorno 10: Data Warehouse e Analytics Avanzati\n- Argomenti: Azure Synapse Analytics, data warehousing\n- Risorse: Microsoft Learn moduli avanzati, video tutorial\n- Attività: simulare carico dati, scrivere query analitiche\n\n### Giorno 11: Data Engineer Focus – Data Factory Avanzato\n- Argomenti: pipeline avanzate con mapping data flows, monitoraggio\n- Risorse: Microsoft Learn, documentazione troubleshooting\n- Attività: creare pipeline complesse\n\n### Giorno 12: Security, Privacy e Monitoraggio Avanzati\n- Argomenti: RBAC, Azure Monitor, log analytics\n- Risorse: Microsoft Learn security e monitoring\n- Attività: configurare RBAC, test accessi\n\n### Giorno 13: Simulazione Completa Esame DP-900\n- Attività: simulare esame completo con quiz e tempi, correggere errori\n\n### Giorno 14: Revisione finale e Preparazione all'Esame\n- Attività: ripassare appunti, domande difficili, rilassarsi e prepararsi mentalmente\n\n---\n\n### Consigli generali\n- Usa Azure free account per pratica hands-on.\n- Dedica 2-3 ore al giorno.\n- Combina lettura, video, pratica.\n- Partecipa a forum o gruppi di studio per supporto.\n\nSeguendo questo piano potrai prepararti efficacemente per la certificazione DP-900. Buono studio! Vuoi che ti invii i link diretti alle risorse menzionate?"
+}
+
+3. INPUT = {"user_input": "Pianificami le lezioni per imparare a giocare a tennis in 2 mesi"}
+3. OUTPUT = 	
+{
+  "result": "Ecco un piano dettagliato di lezioni per imparare a giocare a tennis in 2 mesi, suddiviso settimana per settimana:\n\nSettimana 1-2: Fondamenta e familiarizzazione\n- Introduzione alle regole base del tennis e terminologia.\n- Apprendere le impugnature principali (eastern, continental).\n- Esercizi di coordinazione occhio-mano con palleggi contro il muro.\n- Movimenti base: spostamenti laterali e avanti/indietro senza palla.\n- Esercizi di lancio e presa della palla per sviluppare sensibilità.\n- Introduzione al servizio: posizione base e movimento lento.\n\nSettimana 3-4: Tecnica e controllo\n- Palleggio con un partner mantenendo la palla bassa.\n- Pratica del diritto e rovescio con movimento completo del braccio e posizione dei piedi.\n- Servizio: lancio palla e colpo base con racchetta.\n- Esercizi di cambio di direzione da angoli diversi.\n- Footwork avanzato e introduzione al volley.\n  \nSettimana 5-6: Strategia e gioco di base\n- Partite di pratica con punteggio limitato.\n- Esercizi per colpire negli angoli opposti del campo.\n- Allenamento sul posizionamento in campo.\n- Colpi speciali: slice, top spin base.\n- Risposta al servizio avversario.\n- Collaborazione in doppio per strategia di squadra.\n\nSettimana 7-8: Consolidamento e pratica di gioco\n- Partite complete con punteggio standard, analisi degli errori.\n- Allenamenti per resistenza e agilità specifica.\n- Esercizi di reattività.\n- Miglioramento e variazioni del servizio.\n- Strategie di gioco in diverse situazioni.\n- Revisione e perfezionamento di tutti i colpi.\n\nSuggerimenti generali: concentrarsi sulla corretta postura e fluidità dei movimenti, mantenere la calma sotto pressione, allenarsi con costanza e sviluppare anche abilità mentali come concentrazione e gestione dello stress. \n\nBuon allenamento e divertiti a imparare il tennis!"
+}
